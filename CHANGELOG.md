@@ -2,6 +2,23 @@
 
 Die öffentliche Fassung dieser Einträge steht auf der Seite `/historie/`.
 
+## 2026-12-28 – Rechtsangaben nach österreichischem Recht, geschützter Bereich (KI-unterstützt, Claude)
+
+### Was geändert wurde
+
+- `public/impressum/`: Bezug auf § 5 ECG und § 25 MedienG, Unternehmensgegenstand, Umsatzsteuerstatus, grundlegende Richtung, KI-Unterstützung und Links zu anderen Websites. Die Überschrift „Verantwortlich für den Inhalt“ ist entfallen; § 25 MedienG verlangt die Angabe des Medieninhabers, die oben steht.
+- `public/datenschutz/`: Abschnitte zu Kontaktaufnahme und geschütztem Bereich, Artikelangabe zu den Betroffenenrechten.
+- `public/transparenz/`: Einordnung nach Art. 50 der KI-Verordnung.
+- `public/start/`: Impressum und Datenschutz auf den vier Weiterleitungsseiten verlinkt.
+- `public/intern/`, `public/assets/intern.mjs`, `scripts/geschuetzter_bereich.mjs` mit Test: geschützter Bereich, Bedienung im README. Noch ohne Inhalt.
+- `llms.txt`, `sitemap.xml`, `manus-routes.json`, `/historie/`, `README.md`, `TODO.md` nachgezogen, Root-Auslieferung synchronisiert.
+
+### Warum
+
+- Der Betreiber möchte ethics.at rechtskonform gestalten und Entwürfe getrennt vom öffentlichen Teil bereitstellen.
+- GitHub Pages kennt keine Anmeldung und das Repository ist öffentlich. Deshalb wird der Inhalt vor dem Veröffentlichen verschlüsselt, statt ihn nur hinter einer Eingabemaske zu verstecken.
+- Keine Rechtsberatung.
+
 ## 2026-11-16 – Hinweis „im Aufbau“
 
 ### Was geändert wurde

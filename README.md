@@ -22,11 +22,27 @@ Suchmaschinen- und KI-Lesesysteme erhalten je indexierbarer Seite eindeutige Tit
 
 `public/impressum/` bündelt die vorhandenen Angaben zum Diensteanbieter, Medieninhaber, Kontakt, Gewerbe, Firmenbuchstatus, Aufsichtsbehörde, Kammerzugehörigkeit, Rechtsvorschriften und zur Blattlinie. Die verwendeten GISA-Nummern stammen aus den bisherigen öffentlichen Anbieterangaben; GISA ist für nicht im Firmenbuch eingetragene Einzelunternehmen die maßgebliche authentische Quelle für die Gewerbedaten.
 
-`public/datenschutz/` dokumentiert den aktuellen technischen Umfang: keine Formulare, keine Analytics, keine Drittanbieter-Embeds, keine Cookies und Auslieferung über GitHub Pages (GitHub, Inc., USA). Seit 16.11.2026 zeigt `public/assets/site.js` einen Datenschutzhinweis ohne Einwilligungsabfrage; er vermerkt nur sein Schließen im localStorage (`ethicsat.datenschutzhinweis.v1`). Änderungen und Gründe stehen in `CHANGELOG.md` und auf der Seite `/historie/`.
+`public/datenschutz/` dokumentiert den aktuellen technischen Umfang: keine Kontaktformulare, keine Analytics, keine Drittanbieter-Embeds, keine Cookies und Auslieferung über GitHub Pages (GitHub, Inc., USA). Seit 16.11.2026 zeigt `public/assets/site.js` einen Datenschutzhinweis ohne Einwilligungsabfrage; er vermerkt nur sein Schließen im localStorage (`ethicsat.datenschutzhinweis.v1`). Änderungen und Gründe stehen in `CHANGELOG.md` und auf der Seite `/historie/`.
 
-Bei Änderungen am Betrieb sind diese Angaben durch den Betreiber zu prüfen und in der Datenschutzerklärung nachzuziehen: Hosting-/CDN-Anbieter (derzeit GitHub Pages), Standort und Drittlandübermittlungen, Server-Logdaten sowie eine allenfalls vorhandene UID. Bei neuen Analyse-, Karten-, Video-, Social- oder Formularfunktionen ist die Datenschutzprüfung einschließlich einer erforderlichen Einwilligung vor dem Einbau zu wiederholen.
+Bei Änderungen am Betrieb sind diese Angaben durch den Betreiber zu prüfen und in der Datenschutzerklärung nachzuziehen: Hosting-/CDN-Anbieter (derzeit GitHub Pages), Standort und Drittlandübermittlungen, Server-Logdaten sowie den Umsatzsteuerstatus. Bei neuen Analyse-, Karten-, Video-, Social- oder Formularfunktionen ist die Datenschutzprüfung einschließlich einer erforderlichen Einwilligung vor dem Einbau zu wiederholen.
 
 Die Umsetzung ist keine individuelle Rechtsberatung. Maßgebliche Orientierung geben die [WKO-Hinweise zu ECG-Informationspflichten](https://www.wko.at/internetrecht/informationspflichten-nach-dem-e-commerce-gesetz--dem-unte), die [WKO-Übersicht zum Website-Impressum](https://www.wko.at/internetrecht/website-impressum), die [Datenschutzbehörde zu Cookies](https://dsb.gv.at/faqs/datenschutz-cookies), [Artikel 13 DSGVO](https://eur-lex.europa.eu/legal-content/DE-EN-PL/TXT/?uri=CELEX:32016R0679) und das [RIS](https://www.ris.bka.gv.at/).
+
+## Geschützter Bereich (`/intern/`)
+
+Das Repository ist öffentlich und GitHub Pages bietet keine Anmeldung. Der Inhalt wird deshalb lokal verschlüsselt (AES-256-GCM, Schlüssel per PBKDF2 aus der Passphrase) und erst im Browser entschlüsselt. Solange `public/intern/inhalt.json` leer ist, meldet die Seite, dass kein Inhalt hinterlegt ist.
+
+```bash
+mkdir -p intern-klartext && cp scripts/vorlagen/intern-inhalt.html intern-klartext/inhalt.html
+# Text bearbeiten, dann verschlüsseln (Node.js ab Version 22):
+node scripts/geschuetzter_bereich.mjs verschluesseln intern-klartext/inhalt.html
+python3 scripts/sync_github_pages_root.py
+```
+
+- Passphrase: mindestens 20 Zeichen, am besten sechs zufällige Wörter. Im Passwortmanager aufbewahren, getrennt vom Link weitergeben, nie committen. Ohne sie ist der Inhalt nicht wiederherstellbar.
+- `entschluesseln <neue Datei>` holt den Klartext zum Bearbeiten zurück. `intern-klartext/` ist von Git ausgeschlossen.
+- Grenzen: Die verschlüsselte Datei kann jeder herunterladen und offline Passphrasen probieren. Eine neue Passphrase sperrt ältere Fassungen in der Git-Historie nicht. Personenbezogene Daten, Zugangsdaten und Geschäftsgeheimnisse gehören nicht hinein.
+- Test: `node --test scripts/geschuetzter_bereich.test.mjs`
 
 ## Repository und Veröffentlichung
 

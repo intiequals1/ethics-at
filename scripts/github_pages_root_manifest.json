@@ -1,5 +1,6 @@
 [
   "assets/favicon.svg",
+  "assets/intern.mjs",
   "assets/site.css",
   "assets/site.js",
   "datenschutz/index.html",
@@ -10,6 +11,8 @@
   "history/source-2026-10-27.html",
   "impressum/index.html",
   "index.html",
+  "intern/index.html",
+  "intern/inhalt.json",
   "llms.txt",
   "manus-routes.json",
   "projekte/index.html",
