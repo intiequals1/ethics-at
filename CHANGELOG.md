@@ -2,6 +2,16 @@
 
 Die öffentliche Fassung dieser Einträge steht auf der Seite `/historie/`.
 
+## 2026-12-29 – E-Mail-Anbieter in der Datenschutzerklärung (KI-unterstützt, Claude)
+
+### Was geändert wurde
+
+- `public/datenschutz/`: mailbox.org als Anbieter des E-Mail-Postfachs genannt, Stand 29. Dezember 2026. `sitemap.xml` und Root-Auslieferung nachgezogen.
+
+### Warum
+
+- Die Datenschutz-Grundverordnung verlangt, die Empfänger personenbezogener Daten zu nennen (Art. 13 Abs. 1 lit. e).
+
 ## 2026-12-28 – Rechtsangaben nach österreichischem Recht, geschützter Bereich (KI-unterstützt, Claude)
 
 ### Was geändert wurde
